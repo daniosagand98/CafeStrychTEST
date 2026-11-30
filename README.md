@@ -12,6 +12,11 @@
 
 Na serwerze klienta: zawartość głównego katalogu (bez `sql/`, `podglad/`, `zrodla/`) → katalog główny domeny, aplikacja dostępna pod `/panel/`.
 
+## Strona – menu 30.11.2026
+- Nowa sekcja „Gdyńska rodzina koktajli” (9 koktajli, Synek Mamusi przeniesiony z „Nasze pomysły”).
+- „Grzańce z alkoholem”: wino, miód pitny, piwo, cydr (z pojemnościami); grzańce bezalkoholowe bez zmian.
+- `sql/menu_zgodnosc_2026_11_30.sql` – raport (tylko odczyt) porównujący menu POS z kartą.
+
 ## V5.8.4 – 25.11.2026
 - Ustawienia → Przegląd: kafelki „Historia rachunków” i „Tablety firmowe” mają podpisy (wcześniej pokazywały „undefined”).
 
