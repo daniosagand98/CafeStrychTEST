@@ -790,7 +790,7 @@ dialog[open]{animation:dlg .5s var(--ease)}
     </div>
     <div class="fBottom">
       <span>© <span id="year">2026</span> Cafe Strych, Gdynia</span>
-      <span class="fVer">Strona v1.9.1 · aktualizacja 04.12.2026 · <a href="polityka-prywatnosci.html" class="fPriv">Polityka prywatności</a><span id="fCkWrap" hidden> · <button type="button" class="fCookies" onclick="cookieSettings()">Ustawienia cookies</button></span></span>
+      <span class="fVer">Strona v1.9.2 · aktualizacja 04.12.2026 · <a href="polityka-prywatnosci.html" class="fPriv">Polityka prywatności</a><span id="fCkWrap" hidden> · <button type="button" class="fCookies" onclick="cookieSettings()">Ustawienia cookies</button></span></span>
       <a class="fMade" href="https://dwsystem.eu" target="_blank" rel="noopener">Projekt i wykonanie <b>DWSystem</b></a>
     </div>
   </div>
@@ -1076,7 +1076,7 @@ resForm.addEventListener('submit',async e=>{e.preventDefault();const f=resForm,m
     $('#doneSum').innerHTML=[['Rodzaj',KN[f.kind.value]||'Stolik'],['Kiedy',start.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})+', '+f.time.value],['Ile osób',guests+' '+gN(guests)],['Telefon',phone]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
     const tel=CONFIG.phone.replace(/\s/g,'');$('#donePhone').textContent=CONFIG.phone;$('#donePhone').href='tel:'+tel;
     f.reset();f.hidden=true;$('#resDone').hidden=false;$('#resDlg .brush').textContent='Wysłano';$('#resDlg .dlgIn').classList.add('isDone');$('#resTitle').textContent='Prośba o rezerwację wysłana';resDlg.scrollTop=0}
-  catch(err){console.warn(err);await loadSiteSettings();if(!wwwBookings){showPhoneOnly();return}msg.textContent='Nie udało się wysłać prośby. Zadzwoń do nas: '+CONFIG.phone}
+  catch(err){console.warn(err);await loadSiteSettings();if(!wwwBookings){showPhoneOnly();return}const m=String(err&&err.message||'');msg.textContent=/Zadzwoń do nas|Rezerwację online|Za dużo próśb|Z tego numeru/.test(m)?m:'Nie udało się wysłać prośby. Zadzwoń do nas: '+CONFIG.phone}
   finally{btn.disabled=false;btn.textContent=KIND[f.kind.value]?.[1]||'Wyślij prośbę o rezerwację'}});
 
 onScroll();
