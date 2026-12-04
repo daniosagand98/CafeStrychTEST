@@ -12,7 +12,7 @@
 
 Na serwerze klienta: zawartość głównego katalogu (bez `sql/`, `podglad/`, `zrodla/`) → katalog główny domeny, aplikacja dostępna pod `/panel/`.
 
-## Strona v1.9.2 / SQL V5.9 – 04.12.2026
+## Strona v1.9.3 / SQL V5.9 – 04.12.2026
 - Formularz pokazuje komunikat z bazy (limit 7 dni, za dużo próśb, limit na numer) zamiast ogólnego „Nie udało się wysłać”.
 - Rezerwacja stolika ze strony maksymalnie 7 dni do przodu (`CONFIG.maxDaysAhead`); kalendarz nie pozwala wybrać dalszej daty, a baza odrzuca takie prośby (`sql/supabase_v5_9.sql`).
 - Rezerwacje wpisywane przez obsługę w aplikacji – bez limitu.

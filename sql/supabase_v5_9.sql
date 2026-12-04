@@ -1,5 +1,5 @@
 -- Cafe Strych Manager V5.9 – rezerwacja stolika ze strony maksymalnie 7 dni do przodu
--- Uruchom w Supabase: SQL Editor → wklej całość → Run.
+-- Uruchom w Supabase: SQL Editor → wklej całość → Run. (Można uruchomić ponownie – podmienia tylko funkcję.)
 -- Dotyczy tylko rezerwacji wysłanych ze strony (source = 'www').
 -- Rezerwacje wpisywane przez obsługę w aplikacji (np. telefoniczne) – bez limitu.
 -- Pozostałe zabezpieczenia bez zmian: 40 próśb na godzinę, 3 z jednego numeru na dobę.
@@ -11,7 +11,7 @@ begin
   if coalesce(new.source, '') <> 'www' or auth.uid() is not null then return new; end if;
   -- V5.9: stolik online najdalej 7 dni do przodu (dzień liczony wg czasu polskiego)
   if (new.start_at at time zone 'Europe/Warsaw')::date > (now() at time zone 'Europe/Warsaw')::date + 7 then
-    raise exception 'Rezerwację online przyjmujemy maksymalnie 7 dni do przodu. Na późniejszy termin zadzwoń: 58 620 30 38.';
+    raise exception 'Rezerwację stolika przyjmujemy maksymalnie 7 dni do przodu – wybierz wcześniejszą datę.';
   end if;
   select count(*) into n from public.bookings where source = 'www' and created_at > now() - interval '1 hour';
   if n >= 40 then

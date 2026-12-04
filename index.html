@@ -790,7 +790,7 @@ dialog[open]{animation:dlg .5s var(--ease)}
     </div>
     <div class="fBottom">
       <span>© <span id="year">2026</span> Cafe Strych, Gdynia</span>
-      <span class="fVer">Strona v1.9.2 · aktualizacja 04.12.2026 · <a href="polityka-prywatnosci.html" class="fPriv">Polityka prywatności</a><span id="fCkWrap" hidden> · <button type="button" class="fCookies" onclick="cookieSettings()">Ustawienia cookies</button></span></span>
+      <span class="fVer">Strona v1.9.3 · aktualizacja 04.12.2026 · <a href="polityka-prywatnosci.html" class="fPriv">Polityka prywatności</a><span id="fCkWrap" hidden> · <button type="button" class="fCookies" onclick="cookieSettings()">Ustawienia cookies</button></span></span>
       <a class="fMade" href="https://dwsystem.eu" target="_blank" rel="noopener">Projekt i wykonanie <b>DWSystem</b></a>
     </div>
   </div>
@@ -1051,7 +1051,7 @@ resForm.addEventListener('submit',async e=>{e.preventDefault();const f=resForm,m
   if(name.length<2)return msg.textContent='Podaj imię i nazwisko.';
   if(!/^[+\d][\d\s-]{6,}$/.test(phone))return msg.textContent='Podaj poprawny numer telefonu.';
   if(!f.date.value||!f.time.value||isNaN(start))return msg.textContent='Wybierz datę i godzinę.';
-  {const mx=new Date();mx.setDate(mx.getDate()+CONFIG.maxDaysAhead);if(f.date.value>isoDay(mx))return msg.textContent=`Rezerwację online przyjmujemy maksymalnie ${CONFIG.maxDaysAhead} dni do przodu (do ${mx.toLocaleDateString('pl-PL')}). Na późniejszy termin zadzwoń: ${CONFIG.phone}`}
+  {const mx=new Date();mx.setDate(mx.getDate()+CONFIG.maxDaysAhead);if(f.date.value>isoDay(mx))return msg.textContent=`Rezerwację stolika przyjmujemy maksymalnie ${CONFIG.maxDaysAhead} dni do przodu – wybierz datę najpóźniej ${mx.toLocaleDateString('pl-PL')}.`}
   if(!Number.isInteger(guests)||guests<1)return msg.textContent='Wpisz liczbę osób.';
   if(guests>10)return msg.textContent='Stolik rezerwujemy maksymalnie dla 10 osób. Większą grupę zaprosimy do sali – zadzwoń do właścicielki: +48 '+CONFIG.ownerPhone;
   if(f.kind.value==='stolik'){const why=tableSlotCheck(start);if(why)return msg.textContent=why}
@@ -1070,7 +1070,7 @@ resForm.addEventListener('submit',async e=>{e.preventDefault();const f=resForm,m
     $('#doneSum').innerHTML=[['Rodzaj',KN[f.kind.value]||'Stolik'],['Kiedy',start.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})+', '+f.time.value],['Ile osób',guests+' '+gN(guests)],['Telefon',phone]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
     const tel=CONFIG.phone.replace(/\s/g,'');$('#donePhone').textContent=CONFIG.phone;$('#donePhone').href='tel:'+tel;
     f.reset();f.hidden=true;$('#resDone').hidden=false;$('#resDlg .brush').textContent='Wysłano';$('#resDlg .dlgIn').classList.add('isDone');$('#resTitle').textContent='Prośba o rezerwację wysłana';resDlg.scrollTop=0}
-  catch(err){console.warn(err);await loadSiteSettings();if(!wwwBookings){showPhoneOnly();return}const m=String(err&&err.message||'');msg.textContent=/Zadzwoń do nas|Rezerwację online|Za dużo próśb|Z tego numeru/.test(m)?m:'Nie udało się wysłać prośby. Zadzwoń do nas: '+CONFIG.phone}
+  catch(err){console.warn(err);await loadSiteSettings();if(!wwwBookings){showPhoneOnly();return}const m=String(err&&err.message||'');msg.textContent=/Zadzwoń do nas|Rezerwację stolika|Rezerwację online|Za dużo próśb|Z tego numeru/.test(m)?m:'Nie udało się wysłać prośby. Zadzwoń do nas: '+CONFIG.phone}
   finally{btn.disabled=false;btn.textContent=KIND[f.kind.value]?.[1]||'Wyślij prośbę o rezerwację'}});
 
 onScroll();
