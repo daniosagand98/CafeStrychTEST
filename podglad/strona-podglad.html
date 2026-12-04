@@ -790,7 +790,7 @@ dialog[open]{animation:dlg .5s var(--ease)}
     </div>
     <div class="fBottom">
       <span>© <span id="year">2026</span> Cafe Strych, Gdynia</span>
-      <span class="fVer">Strona v1.9 · aktualizacja 20.11.2026 · <a href="polityka-prywatnosci.html" class="fPriv">Polityka prywatności</a><span id="fCkWrap" hidden> · <button type="button" class="fCookies" onclick="cookieSettings()">Ustawienia cookies</button></span></span>
+      <span class="fVer">Strona v1.9.1 · aktualizacja 04.12.2026 · <a href="polityka-prywatnosci.html" class="fPriv">Polityka prywatności</a><span id="fCkWrap" hidden> · <button type="button" class="fCookies" onclick="cookieSettings()">Ustawienia cookies</button></span></span>
       <a class="fMade" href="https://dwsystem.eu" target="_blank" rel="noopener">Projekt i wykonanie <b>DWSystem</b></a>
     </div>
   </div>
@@ -844,6 +844,7 @@ const CONFIG={
   facebook:'https://www.facebook.com/pages/Cafe-Strych/171438269537963',
   instagram:'https://www.instagram.com/cafe_strych/',   // pusty = ukryte
   tiktok:'https://www.tiktok.com/@cafe_strych',          // pusty = ukryte
+  maxDaysAhead:7,   // rezerwacja stolika online – najdalej tyle dni do przodu
   gaId:'GTM-KWMKN7D9',   // tag Google / Google Analytics 4 ('GTM-…' albo 'G-…'; pusty = statystyki wyłączone)
   // godziny: indeks 0 = niedziela … 6 = sobota; zamknięcie po północy wpisz normalnie (np. '02:00')
   hours:[['12:00','00:00'],['12:00','00:00'],['12:00','00:00'],['12:00','00:00'],['12:00','00:00'],['12:00','02:00'],['12:00','02:00']]
@@ -1047,8 +1048,8 @@ loadSiteSettings();
 function showPhoneOnly(kind){const owner=kind==='sala'||kind==='lokal',num=owner?CONFIG.ownerPhone:CONFIG.phone,tel=(owner?'+48':'')+num.replace(/\s/g,'');$('#poPhone').textContent=owner?'+48 '+num:num;$('#poPhone').href='tel:'+tel;$('#poLead').innerHTML=owner?(kind==='sala'?'Rezerwację <b>sali</b> (do 20 osób)':'Rezerwację <b>całego lokalu</b> (do 40 osób)')+' przyjmuje <b>właścicielka – tylko telefonicznie</b>.':'Obecnie rezerwacje przyjmujemy <b>tylko telefonicznie</b>.';$('#poBack').hidden=!(owner&&wwwBookings);$('#poHours').textContent=owner?'Zadzwoń bezpośrednio pod ten numer – obsługa lokalu nie przyjmuje rezerwacji sali ani całego lokalu.':'Zadzwoń w godzinach otwarcia lokalu.';
   resForm.hidden=true;$('#resDone').hidden=true;$('#resPhone').hidden=false;$('#resDlg .brush').textContent='Rezerwacja';$('#resTitle').textContent=owner?(kind==='sala'?'Rezerwacja sali':'Rezerwacja całego lokalu'):'Rezerwacje telefoniczne';$('#resDlg .dlgIn').classList.add('isDone')}
 function openReservation(wed=false,kind='stolik'){$('#resPhone').hidden=true;if(kind==='sala'||kind==='lokal'){$('#newsDlg').open&&$('#newsDlg').close();showPhoneOnly(kind);resDlg.showModal();return}if(!wwwBookings){$('#newsDlg').open&&$('#newsDlg').close();showPhoneOnly();resDlg.showModal();loadSiteSettings();return}setKind(kind);$('#resDlg .dlgIn').classList.remove('isDone');$('#resDlg .brush').textContent='Rezerwacja';$('#newsDlg').open&&$('#newsDlg').close();resForm.hidden=false;$('#resDone').hidden=true;$('#resMsg').textContent='';
-  const t=new Date(),min=isoDay(t);resForm.date.min=min;let d=new Date(t);if(wed){d.setDate(d.getDate()+((3-d.getDay()+7)%7||0));}else if(t.getHours()>=20)d.setDate(d.getDate()+1);
-  if(!resForm.date.value||resForm.date.value<min||wed)resForm.date.value=isoDay(d);if(!resDlg.open)resDlg.showModal()}
+  const t=new Date(),min=isoDay(t),mx=new Date(t);mx.setDate(mx.getDate()+CONFIG.maxDaysAhead);resForm.date.min=min;resForm.date.max=isoDay(mx);let d=new Date(t);if(wed){d.setDate(d.getDate()+((3-d.getDay()+7)%7||0));}else if(t.getHours()>=20)d.setDate(d.getDate()+1);
+  if(!resForm.date.value||resForm.date.value<min||resForm.date.value>resForm.date.max||wed)resForm.date.value=isoDay(d);if(!resDlg.open)resDlg.showModal()}
 $('#poBack').addEventListener('click',()=>openReservation(false,'stolik'));
 document.addEventListener('click',e=>{const b=e.target.closest('.reserve');if(b){e.preventDefault();openReservation(!!b.dataset.wed,b.dataset.type||'stolik')}});
 resForm.addEventListener('submit',async e=>{e.preventDefault();const f=resForm,msg=$('#resMsg'),btn=$('#resBtn');msg.textContent='';
@@ -1056,6 +1057,7 @@ resForm.addEventListener('submit',async e=>{e.preventDefault();const f=resForm,m
   if(name.length<2)return msg.textContent='Podaj imię i nazwisko.';
   if(!/^[+\d][\d\s-]{6,}$/.test(phone))return msg.textContent='Podaj poprawny numer telefonu.';
   if(!f.date.value||!f.time.value||isNaN(start))return msg.textContent='Wybierz datę i godzinę.';
+  {const mx=new Date();mx.setDate(mx.getDate()+CONFIG.maxDaysAhead);if(f.date.value>isoDay(mx))return msg.textContent=`Rezerwację online przyjmujemy maksymalnie ${CONFIG.maxDaysAhead} dni do przodu (do ${mx.toLocaleDateString('pl-PL')}). Na późniejszy termin zadzwoń: ${CONFIG.phone}`}
   if(!Number.isInteger(guests)||guests<1)return msg.textContent='Wpisz liczbę osób.';
   if(guests>10)return msg.textContent='Stolik rezerwujemy maksymalnie dla 10 osób. Większą grupę zaprosimy do sali – zadzwoń do właścicielki: +48 '+CONFIG.ownerPhone;
   if(f.kind.value==='stolik'){const why=tableSlotCheck(start);if(why)return msg.textContent=why}

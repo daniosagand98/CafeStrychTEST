@@ -12,6 +12,10 @@
 
 Na serwerze klienta: zawartość głównego katalogu (bez `sql/`, `podglad/`, `zrodla/`) → katalog główny domeny, aplikacja dostępna pod `/panel/`.
 
+## Strona v1.9.1 / SQL V5.9 – 04.12.2026
+- Rezerwacja stolika ze strony maksymalnie 7 dni do przodu (`CONFIG.maxDaysAhead`); kalendarz nie pozwala wybrać dalszej daty, a baza odrzuca takie prośby (`sql/supabase_v5_9.sql`).
+- Rezerwacje wpisywane przez obsługę w aplikacji – bez limitu.
+
 ## Strona – menu 30.11.2026
 - Nowa sekcja „Gdyńska rodzina koktajli” (9 koktajli, Synek Mamusi przeniesiony z „Nasze pomysły”).
 - „Grzańce z alkoholem”: wino, miód pitny, piwo, cydr (z pojemnościami); grzańce bezalkoholowe bez zmian.
