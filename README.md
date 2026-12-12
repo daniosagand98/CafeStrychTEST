@@ -12,6 +12,11 @@
 
 Na serwerze klienta: zawartość głównego katalogu (bez `sql/`, `podglad/`, `zrodla/`) → katalog główny domeny, aplikacja dostępna pod `/panel/`.
 
+## V5.8.5 / Strona v1.9.4 – 12.12.2026
+- Płatność: metoda odczytywana od razu; jeśli okno płatności zamknięto w trakcie synchronizacji, płatność jest przerywana z komunikatem (zamiast błędu `$('#payMethod')`).
+- Po wylogowaniu aplikacja nie odświeża już widoków (błąd „reading 'email'” z null).
+- Raport błędów ignoruje szum wstrzykiwany przez portfele kryptowalut w przeglądarce (`window.ethereum` itp.) – w aplikacji i na stronie.
+
 ## Strona v1.9.3 / SQL V5.9 – 04.12.2026
 - Formularz pokazuje komunikat z bazy (limit 7 dni, za dużo próśb, limit na numer) zamiast ogólnego „Nie udało się wysłać”.
 - Rezerwacja stolika ze strony maksymalnie 7 dni do przodu (`CONFIG.maxDaysAhead`); kalendarz nie pozwala wybrać dalszej daty, a baza odrzuca takie prośby (`sql/supabase_v5_9.sql`).
