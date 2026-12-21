@@ -12,6 +12,11 @@
 
 Na serwerze klienta: zawartość głównego katalogu (bez `sql/`, `podglad/`, `zrodla/`) → katalog główny domeny, aplikacja dostępna pod `/panel/`.
 
+## V5.9 – 21.12.2026
+- Powiadomienia → „Co ma przychodzić”: każdy wybiera rodzaje powiadomień (zgłoszenia błędów, wiadomości do mnie, wiadomości od kierownika, nowe rezerwacje, zamiany zmian, czat ogólny). Wybór obowiązuje na wszystkich urządzeniach tej osoby, a nowe urządzenie przejmuje wybór z poprzedniego.
+- Ponowne włączenie powiadomień nie resetuje już wyboru.
+- SQL: `sql/supabase_v5_10.sql` (kolumna notify_chat_general); Edge Function `notify-booking` – czat ogólny bez oznaczenia korzysta z notify_chat_general.
+
 ## V5.8.5 / Strona v1.9.4 – 12.12.2026
 - Płatność: metoda odczytywana od razu; jeśli okno płatności zamknięto w trakcie synchronizacji, płatność jest przerywana z komunikatem (zamiast błędu `$('#payMethod')`).
 - Po wylogowaniu aplikacja nie odświeża już widoków (błąd „reading 'email'” z null).

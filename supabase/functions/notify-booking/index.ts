@@ -2,6 +2,8 @@
 // V4.7: {"type":"bug","id":...} → powiadomienie dla administratorów o nowym zgłoszeniu błędu.
 // V5.1.1: {"type":"message","id":...} → powiadomienie dla pracowników, do których kierownik wysłał wiadomość.
 // V5.3: {"type":"chat","id":...} → czat (ogólny / prywatny, oznaczenia @osoba); {"type":"swap","id":...} → zamiany zmian.
+// V5.9: każdy wybiera w aplikacji rodzaje powiadomień (kolumny notify_* w push_subscriptions);
+//       czat ogólny bez oznaczenia → notify_chat_general, prywatne i @oznaczenia → notify_chat.
 // Wywołuje ją baza danych (trigger po dodaniu rezerwacji – patrz supabase_v3_6.sql).
 // Wysyła powiadomienie na telefony kierowników i administratorów, którzy je włączyli.
 //
@@ -266,7 +268,7 @@ async function notifyChat(sb: any, id: string) {
     const mentioned: string[] = (m.mentions ?? []).map(String).filter((x: string) => all.includes(x));
     const rest = all.filter((x: string) => !mentioned.includes(x));
     const a = await sendTo(sb, mentioned, "notify_chat", { title: `📣 ${who} oznaczył(a) Cię na czacie`, body: clip(m.body), tag: `chat-mention-${m.id}`, url });
-    const b = await sendTo(sb, rest, "notify_chat", { title: `💬 ${who} • Czat ogólny`, body: clip(m.body), tag: "chat-general", url });
+    const b = await sendTo(sb, rest, "notify_chat_general", { title: `💬 ${who} • Czat ogólny`, body: clip(m.body), tag: "chat-general", url });
     return json({ sent: a.sent + b.sent });
   }
   const parts = String(m.channel).replace(/^dm:/, "").split(":");
