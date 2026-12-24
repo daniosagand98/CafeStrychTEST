@@ -12,6 +12,9 @@
 
 Na serwerze klienta: zawartość głównego katalogu (bez `sql/`, `podglad/`, `zrodla/`) → katalog główny domeny, aplikacja dostępna pod `/panel/`.
 
+## V5.9.1 – 24.12.2026
+- SMS potwierdzenia rezerwacji: „Stolik trzymamy 15 minut od godziny rezerwacji – po tym czasie rezerwacja zostaje anulowana.”
+
 ## V5.9 – 21.12.2026
 - Powiadomienia → „Co ma przychodzić”: każdy wybiera rodzaje powiadomień (zgłoszenia błędów, wiadomości do mnie, wiadomości od kierownika, nowe rezerwacje, zamiany zmian, czat ogólny). Wybór obowiązuje na wszystkich urządzeniach tej osoby, a nowe urządzenie przejmuje wybór z poprzedniego.
 - Ponowne włączenie powiadomień nie resetuje już wyboru.
