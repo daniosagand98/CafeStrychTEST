@@ -12,6 +12,10 @@
 
 Na serwerze klienta: zawartość głównego katalogu (bez `sql/`, `podglad/`, `zrodla/`) → katalog główny domeny, aplikacja dostępna pod `/panel/`.
 
+## V5.10 – 24.12.2026
+- Konta i role → przełącznik „Na tabletach firmowych: widok pracownika” (tylko admin, dla kont kierowników i adminów). Takie konto na tablecie firmowym widzi aplikację jak pracownik (bez utargu miesięcznego, ustawień, przełącznika widoku); na własnym telefonie ma pełny widok.
+- SQL: `sql/supabase_v5_11.sql` (kolumna profiles.tablet_worker_view + funkcja set_tablet_worker_view, wpis w logach).
+
 ## V5.9.1 – 24.12.2026
 - SMS potwierdzenia rezerwacji: „Stolik trzymamy 15 minut od godziny rezerwacji – po tym czasie rezerwacja zostaje anulowana.”
 
